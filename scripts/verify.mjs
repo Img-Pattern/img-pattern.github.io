@@ -17,12 +17,17 @@ for(const text of ['Привет\nМир ♥','ABCDEFGHIJKLMNOPQRSTUVWXYZ','АБ
   assert(g.cells.filter(Boolean).length>2*(g.w+g.h)-4)
 }
 assert.throws(()=>lettering('A'.repeat(70),1,1,true,false,'321'))
-const pages=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html'))
+const googleVerification=/^google[0-9a-f]+\.html$/i
+for(const file of readdirSync('public').filter(f=>googleVerification.test(f))){
+  assert.equal(readFileSync('dist/'+file,'utf8').trim(),'google-site-verification: '+file,
+    'Invalid Google verification file: '+file)
+}
+const pages=readdirSync('dist',{recursive:true}).filter(f=>f.endsWith('.html')&&!googleVerification.test(f))
+assert(pages.includes('404.html'),'Missing 404.html')
 assert(pages.length>motifs.length)
 const site='https://img-pattern.github.io'
 const sitemap=readFileSync('dist/sitemap.xml','utf8')
 const urls=new Set([...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]))
-assert.equal(urls.size,pages.length-1)
 assert(readFileSync('dist/robots.txt','utf8').includes(site+'/sitemap.xml'))
 const titles=new Set(),descriptions=new Set()
 const manifest=JSON.parse(readFileSync('dist/site.webmanifest','utf8'))
@@ -68,5 +73,6 @@ for(const page of pages){
     links++
   }
 }
+assert.equal(urls.size,0,'Unexpected sitemap URLs: '+[...urls].join(', '))
 console.log(pages.length+' pages, '+links+' local links, '+motifs.length+' charts and both alphabets passed.')
 
