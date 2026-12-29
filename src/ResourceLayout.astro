@@ -1,0 +1,24 @@
+---
+import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/fraunces/index.css'
+import './style.css'
+import './resources.css'
+import Head from './Head.astro'
+const section=Astro.url.pathname.split('/')[1]
+const label={guides:'Guides',tools:'Free tools','free-cross-stitch-patterns':'Free patterns'}[section]
+---
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<Head {...Astro.props}/>
+</head>
+<body>
+<header><div class="wrap bar resourceBar">
+<a href="/" class="logo"><img src="/heart.svg" width="39" alt=""/>Img Pattern</a>
+<div class="row"><a href="/free-cross-stitch-patterns/">Free patterns</a><a href="/tools/cross-stitch-letters/">Letters</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a></div>
+<a class="primary" href="/">Make a pattern</a>
+</div></header>
+<main class="wrap resources">{!Astro.props.error&&<div class="crumbs"><a href="/">Home</a>{label&&Astro.url.pathname.split("/").length>3&&<> / <a href={'/'+section+'/'}>{label}</a></>} / {Astro.props.title}</div>}<slot/></main>
+<footer class="wrap between"><a class="logo" href="/">Img Pattern</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a><a href="/privacy/">App privacy</a></footer>
+<slot name="editor"/></body></html>
+

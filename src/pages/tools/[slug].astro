@@ -1,0 +1,48 @@
+---
+import {brands} from '../../pattern'
+import Layout from '../../ResourceLayout.astro'
+import Chart from '../../Chart.astro'
+import {tools,catalogs} from '../../resources'
+export function getStaticPaths(){return tools.map(tool=>({params:{slug:tool[0]},props:{tool}}))}
+const {tool}=Astro.props
+const [slug,title,description,icon,brand]=tool
+const fields={
+ 'fabric-size':[['Width in stitches',140],['Height in stitches',98],['Squares per inch',14],['Margin per side (in)',3]],
+ thread:[['Stitches in one color',1200],['Working strands',2],['Thread per stitch (mm)',6],['Spare (%)',15],['Skein length (m)',8],['Strands per skein',6]],
+ 'stitch-time':[['Total stitches',8000],['Stitches per hour',120],['Minutes per session',45],['Sessions per week',4],['Extra time (%)',15]],
+ 'crochet-price':[['Materials ($)',12],['Hours of work',5],['Hourly rate ($)',15],['Other costs ($)',3],['Markup (%)',10],['Selling fees (%)',5]]
+}
+---
+<Layout title={title} description={description}>
+<h1>{title}</h1>
+<p>{description}</p>
+{icon==='Letters'?<Chart crochet={slug==='crochet-letters'}/>:fields[slug]?
+<div id="calculator" class="bench" data-kind={slug}>
+<div class="settings">{fields[slug].map(([label,val])=><label>{label}<input type="number" min="0" step="any" value={val}/></label>)}</div>
+<div class="estimate"><h2>Estimate</h2><p id="answer" aria-live="polite"></p>
+{slug==='thread'&&<p>Measure a stitched sample including thread on the back. The default assumes 60 cm for 100 crosses. Adjust for your fabric and tension. <a href="/guides/floss/">Read the guide →</a></p>}
+{slug==='fabric-size'&&<a href="/guides/fabric-count/">Fabric count guide →</a>}
+{slug==='crochet-price'&&<p>Markup applies to the full cost. The fee is a percentage of the final selling price.</p>}
+</div></div>:
+<section id="colorsTool" data-match={String(!brand)}>
+<div class="filters row">
+<label>Palette<select id="catalog">{catalogs.map(([key,label])=><option data-path={'/tools/'+key+'-colors/'} value={label} selected={brand===label}>{label}</option>)}</select></label>
+{brand?<label>Find a color<input type="search" id="find" placeholder="Code, name or hex"/></label>:<><label>Sample<input type="color" id="sample" value="#e3603d"/></label><label>Hex<input id="hex" value="#e3603d" maxlength="7"/></label></>}
+</div>
+<p id="summary">{brand&&brands[brand].length+' shades'}</p><div id="chips">{brand&&brands[brand].map(c=><a href={'/tools/color-match/#color='+c.hex.slice(1)+'&brand='+encodeURIComponent(brand)}><i style={{background:c.hex}}></i><strong>{c.code} · {c.name}</strong>{c.hex}</a>)}</div>
+<small>Approximate screen colors from <a href="https://makebead.com/">MakeBead</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="/colors.txt">Sources & MIT</a>. LEGO codes are palette indices.</small>
+</section>}
+<h2>{brand?'Compare palettes':'Worked example'}</h2>
+<p>{brand?'Choose a shade to bring its hex value into the matcher, then change palettes to see nearby alternatives. Check real samples under the same light before substituting materials.':({
+ 'fabric-size':'Divide 140 × 98 stitches by 14 squares per inch to get 10 × 7 inches. Add three inches on both sides of each dimension for a 16 × 13 inch cut.',
+ thread:'For 1,200 crosses at 6 mm per stitch, two strands and 15% spare, allow 16.56 m of individual strands. One 8 m six-strand skein covers that amount.',
+ 'stitch-time':'At 120 stitches an hour, 8,000 stitches plus 15% extra take about 77 hours. Four 45-minute sessions a week give you three hours per week.',
+ 'crochet-price':'Five hours at $15 plus $15 in costs comes to $90. Add 10% markup and divide by 0.95 to allow for 5% selling fees. The resulting price is $104.21.',
+ 'color-match':'Try #e3603d in DMC floss. Change to Perler Midi to see which beads approximate the same shade. Matches use weighted RGB distance.',
+ 'cross-stitch-letters':'Type a name on one line and a date below it. Choose 7-stitch letters for a label or 14 for a larger sampler. Latin and Cyrillic letters are supported.',
+ 'crochet-letters':'For a 40-cell row at 4 stitches per inch, allow 10 inches. Use row instructions to switch direction on alternate rows.'
+})[slug]}</p>
+<div class="related">{brand&&catalogs.filter(c=>c[1]!==brand).map(([key,label])=><a href={'/tools/'+key+'-colors/'}>{label}</a>)}
+<a href="/tools/color-match/">Match colors</a><a href="/guides/">Project guides</a><a href={slug.startsWith('crochet')?'/photo-to-crochet/':'/photo-to-cross-stitch/'}>Convert a photo →</a></div>
+</Layout>
+<script>import '../../tools.js'</script>

@@ -1,0 +1,44 @@
+---
+import {metadata} from './metadata'
+const path=Astro.url.pathname
+const {title,description,image='/og-image.png',error=false}=Astro.props
+const shared=image==='/og-image.png'
+const alt=shared?'Img Pattern – turn photos into patterns for 10 crafts. A kitten photo and its embroidered portrait.':title
+const [heading,summary]=metadata[path]??[title,description]
+const pageTitle=heading+' | Img Pattern'
+const url=new URL(path,Astro.site).href
+const chart=image.startsWith('/charts/')
+const picture=new URL(image.replace('/charts/','/social/'),Astro.site).href
+const guide=path.startsWith('/guides/')&&path!=='/guides/'
+const section=path.split('/')[1]
+const sections={'free-cross-stitch-patterns':'Free patterns',tools:'Free tools',guides:'Guides'}
+const trail=[['Home','/']]
+if(path.split('/').length>3)trail.push([sections[section],'/'+section+'/'])
+if(path!=='/')trail.push([title,path])
+const schema={'@context':'https://schema.org','@graph':[
+ {'@type':'WebSite','@id':Astro.site.href+'#site',url:Astro.site.href,name:'Img Pattern'},
+ {'@type':guide?'Article':'WebPage',url,name:heading,headline:heading,description:summary,image:new URL(image,Astro.site).href,inLanguage:'en',isPartOf:{'@id':Astro.site.href+'#site'}},
+ ...(path==='/'?[]:[{'@type':'BreadcrumbList',itemListElement:trail.map(([name,link],i)=>({'@type':'ListItem',position:i+1,name,item:new URL(link,Astro.site).href}))}])
+]}
+---
+<title>{pageTitle}</title>
+<link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48"/>
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png"/>
+<link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg"/>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+<link rel="manifest" href="/site.webmanifest"/>
+<meta name="theme-color" content="#fffaf4"/>
+<meta name="description" content={summary}/>
+{error?<meta name="robots" content="noindex"/>:<link rel="canonical" href={url}/>}
+<meta property="og:title" content={pageTitle}/><meta property="og:description" content={summary}/>
+<meta property="og:type" content={guide?'article':'website'}/><meta property="og:url" content={url}/>
+<meta property="og:site_name" content="Img Pattern"/><meta property="og:image" content={picture}/>
+<meta property="og:image:alt" content={alt}/>
+{(shared||chart)&&<><meta property="og:image:width" content="1200"/><meta property="og:image:height" content="630"/><meta property="og:image:type" content="image/png"/></>}
+<meta name="twitter:card" content={shared||chart?'summary_large_image':'summary'}/>
+<meta name="twitter:image" content={picture}/>
+<meta name="twitter:image:alt" content={alt}/>
+<meta name="twitter:title" content={pageTitle}/>
+<meta name="twitter:description" content={summary}/>
+{!error&&<script type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<','\\u003c')}/>}
+

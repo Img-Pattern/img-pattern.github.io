@@ -1,0 +1,51 @@
+---
+import '@fontsource-variable/dm-sans/index.css'
+import '@fontsource-variable/fraunces/index.css'
+import '@fontsource-variable/fraunces/wght-italic.css'
+import '../style.css'
+import {guides} from '../resources'
+import { ArrowUpRight, ArrowRight, Upload, Bookmark, ChevronDown, LockKeyhole, Menu, ImagePlus, SlidersHorizontal, FileDown } from '@lucide/astro'
+import {crafts} from '../crafts'
+import Editor from '../Editor.astro'
+import Head from '../Head.astro'
+const samples=['Mushrooms','Sunset peaks','Cherries','Daisy','Butterfly','Hearts','Goldfish','Lace','Sunflower','Fern','Sunny','Ginger']
+
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<Head title="Img Pattern"/>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="/"><img src="/heart.svg" width="39" alt=""/>Img Pattern</a>
+<nav><a href="#crafts">Craft tools <ChevronDown size={16}/></a><a href="/free-cross-stitch-patterns/">Free patterns</a><a href="/tools/cross-stitch-letters/">Letters</a><a href="/tools/">Free tools</a><a href="/guides/">Guides</a></nav>
+<button id="saved"><Bookmark size={19}/> My patterns</button><button id="menu" aria-label="Navigation"><Menu/></button>
+</div></header>
+<main class="wrap">
+<section class="hero">
+<div class="intro">
+<h1>Turn photos into<br/>craft <em>patterns<svg viewBox="0 0 320 19" aria-hidden="true"><path d="M3 16Q136 -6 315 10Q143 3 3 16" stroke="currentColor" fill="currentColor" stroke-width="3" stroke-linejoin="round"/></svg></em></h1>
+<p>Make printable patterns for cross stitch, crochet, beads and more. Free, right in your browser.</p>
+<div class="row start"><button class="primary" id="upload"><Upload size={21}/> Upload photo</button><span>or drag & drop here</span></div>
+<div class="row try">Try an example { [11,1,10,3].map(i=><button data-img={i} title={samples[i]}><img width="46" height="46" src={'/preview/'+i+'-92.webp'} alt={samples[i]}/></button>) }</div>
+</div>
+<div class="art"><img src="/preview/hoop-768.webp" srcset="/preview/hoop-480.webp 480w, /preview/hoop-768.webp 768w, /preview/hoop-1080.webp 1080w, /preview/hoop-1536.webp 1536w" sizes="(max-width: 760px) min(92vw, 490px), min(50vw, 680px)" alt="A ginger kitten photo beside a floral cross stitch portrait in a wooden hoop" fetchpriority="high" width="1536" height="1024"/>
+<svg class="arrow" viewBox="0 0 160 112" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path stroke-dasharray="6 8" d="M18 104C-12 53 40 12 66 39C90 66 32 69 51 32Q73 -8 143 21"/><path d="M130 5l17 17-23 8" stroke-linejoin="round"/></svg>
+</div>
+</section>
+<section id="crafts" class="block">
+<div class="between"><h2>Choose your craft</h2><button id="all" aria-expanded="false">View all 10 tools <ArrowRight size={19}/></button></div>
+<div class="cards">{crafts.map(({id,name,path})=><a href={path} class="card"><img loading="lazy" width="220" height="167" src={'/preview/'+id+'-220.webp'} alt=""/><span class="between">{name}<ArrowUpRight size={19}/></span></a>)}</div>
+</section>
+<section class="block" id="extras"><h2>More ways to make</h2><div class="steps"><a href="/free-cross-stitch-patterns/"><Bookmark/><h3>Free patterns →</h3>Explore 20 small motifs and borders with printable DMC keys.</a><a href="/tools/cross-stitch-letters/"><FileDown/><h3>Cross stitch letters →</h3>Turn a name, date or favorite phrase into a counted chart.</a><a href="/tools/"><SlidersHorizontal/><h3>Free tools →</h3>Match colors, estimate supplies and plan your next project.</a></div></section><section class="block" id="examples"><h2>Try an example</h2>
+<div class="gallery">{[11,10,1,2,5,6,8,4,9,3,7,0].map(i=><button data-img={i}><img loading="lazy" alt="" width="220" height="220" src={'/preview/'+i+'-220.webp'}/>{samples[i]}</button>)}</div>
+</section>
+<section class="block" id="learn"><div class="between"><h2>Craft guides</h2><a href="/guides/">All guides →</a></div><div class="steps">{guides.slice(0,3).map(([slug,name,img])=><a href={"/guides/"+slug+"/"}><img width="356" height="343" src={"/preview/"+img+".webp"} alt="" loading="lazy"/><h3>{name} →</h3></a>)}</div></section><section class="block" id="how"><h2>How it works</h2>
+<div class="steps"><article><ImagePlus/><h3>1. Pick a photo</h3>Choose a clear subject with a simple background. Your image stays on this device.</article><article><SlidersHorizontal/><h3>2. Customize your pattern</h3>Choose your craft, crop the image and adjust the grid and colors. Paint individual cells to refine details.</article><article><FileDown/><h3>3. Start making</h3>Download a PNG or choose Save as PDF in the print window for a chart with a color key and material counts.</article></div></section>
+<footer class="between"><a class="logo" href="/"><img src="/heart.svg" width="30" alt=""/>Img Pattern</a><a href="/privacy/">App privacy</a><span class="row"><LockKeyhole size={16}/> Local processing · No sign-up</span></footer>
+</main>
+<Editor/>
+</body></html>

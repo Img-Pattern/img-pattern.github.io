@@ -1,0 +1,16 @@
+---
+import {crafts} from '../../crafts'
+import Layout from '../../ResourceLayout.astro'
+import {tools} from '../../resources'
+import { Ruler,Clock,Tag,Type,Palette,Scissors as Spool } from '@lucide/astro'
+const icons={Ruler,Clock,Tag,Letters:Type,Colors:Palette,Spool}
+---
+<Layout title="Free craft tools" description="Look up craft colors, chart lettering and calculate supplies for a project.">
+<h1>Free craft tools</h1>
+{['Project calculators','Letter makers','Colors & charts'].map((label,i)=><section><h2>{label}</h2><div class="directory">
+{tools.slice([0,4,6][i],[4,6,tools.length][i]).map(([slug,name,desc,icon])=>{
+const Icon=icons[icon]
+return <a href={'/tools/'+slug+'/'}><Icon size={30}/><h3>{name} →</h3><p>{desc}</p></a>
+})}
+</div></section>)}
+<h2>Photo converters</h2><div class="related">{crafts.map(c=><a href={c.path}>{c.name} →</a>)}</div></Layout>

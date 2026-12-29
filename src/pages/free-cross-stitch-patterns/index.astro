@@ -1,0 +1,25 @@
+---
+import Layout from '../../ResourceLayout.astro'
+import {motifs} from '../../motifs'
+
+---
+<Layout title="Free cross stitch patterns" description="Browse printable, editable cross stitch motifs with DMC color keys.">
+<h1>Free cross stitch patterns</h1>
+<p>Pick a design to change colors, edit stitches or print a chart with its DMC key.</p>
+<div class="filters row">{['All','Small','Garden','Animals','Winter','Love','Borders'].map((c,i)=><button aria-pressed={i===0}>{c}</button>)}</div>
+<div class="directory motifs">
+{motifs.map(({w,h,slug,name,cells,category,colors:codes})=><a href={'/free-cross-stitch-patterns/'+slug+'/'} data-category={category} data-small={w<=18 && h<=18?'yes':'no'}>
+<img loading="lazy" src={'/charts/'+slug+'.png'} width={w*32} height={h*32} alt=""/>
+<h2>{name}</h2><p>{w} × {h} · {codes.length} colors</p></a>)}
+</div>
+</Layout>
+<script>
+const filters=document.querySelectorAll<HTMLButtonElement>('.filters button')
+filters.forEach(b=>b.onclick=()=>{
+  const category=b.textContent
+  filters.forEach(btn=>btn.setAttribute('aria-pressed',String(btn===b)))
+  document.querySelectorAll<HTMLElement>('[data-category]').forEach(card=>{
+    card.hidden=category==='Small'?card.dataset.small!=='yes':category!=='All'&&category!==card.dataset.category
+  })
+})
+</script>

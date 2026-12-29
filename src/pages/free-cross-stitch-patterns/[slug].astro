@@ -1,0 +1,17 @@
+---
+import Layout from '../../ResourceLayout.astro'
+import Chart from '../../Chart.astro'
+import {motifs} from '../../motifs'
+export function getStaticPaths(){return motifs.map(pattern=>({params:{slug:pattern.slug},props:{pattern}}))}
+const {pattern}=Astro.props
+---
+<Layout image={'/charts/'+pattern.slug+'.png'} title={pattern.name+' cross stitch pattern'} description="Free cross stitch chart with an editable DMC palette and print key.">
+
+<h1>{pattern.name} cross stitch pattern</h1>
+<Chart pattern={pattern}/>
+<h2>Plan your stitches</h2>
+<p>Leave the empty squares unstitched. The grid includes a two-cell border for editing. Add a framing margin when cutting the fabric. Select Edit grid to change a stitch or hover over a shade in the key to find it.</p>
+<div class="related"><a href="/tools/fabric-size/">Calculate fabric →</a><a href="/tools/thread/">Estimate thread →</a><a href="/guides/print/">Printing guide →</a></div>
+<h2>More {pattern.category.toLowerCase()} designs</h2>
+<div class="related">{motifs.filter(m=>m.category===pattern.category&&m!==pattern&&m.slug!==pattern.slug).map(m=><a href={'/free-cross-stitch-patterns/'+m.slug+'/'}>{m.name} →</a>)}</div>
+</Layout>

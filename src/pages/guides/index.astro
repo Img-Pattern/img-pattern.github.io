@@ -1,0 +1,8 @@
+---
+import Layout from '../../ResourceLayout.astro'
+import {guides} from '../../resources'
+---
+<Layout title="Craft guides" description="Step-by-step guides for making, sizing and printing your patterns.">
+<h1>Craft guides</h1>
+<div class="directory">{guides.map(([slug,title,picture,,,])=><a href={'/guides/'+slug+'/'}><img width="356" height="343" src={'/preview/'+picture+'.webp'} alt=""/><h2>{title} →</h2></a>)}</div>
+</Layout>

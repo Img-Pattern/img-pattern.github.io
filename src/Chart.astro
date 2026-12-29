@@ -1,0 +1,42 @@
+---
+import floss from 'craft-color-codes/data/json/dmc-floss.json'
+const {pattern,crochet=false}=Astro.props
+---
+<div class="bench" id="designer" data-pattern={JSON.stringify(pattern)} data-crochet={String(crochet)}>
+<aside class="settings">
+{!pattern&&<div class="textEntry">
+<label>Your text<textarea id="words" rows="3" maxlength="250" placeholder="Type a name or date">Home is where&#10;the heart is</textarea></label>
+<small>Enter for a new line · A–Z, А–Я, 0–9, ♥</small>
+</div>}
+<div class="options">
+<label>{crochet?'Yarn':'DMC thread'}<input type="search" placeholder="Search code or shade" id="query"/></label>
+<select aria-label="Selected color" id="thread"></select>
+{!pattern&&<>
+<div class="row"><label>Spacing<select id="gap">{[0,1,2,3,4].map(i=><option selected={i===1} value={i}>{i} st</option>)}</select></label>
+<label>Height<select id="scale">{[1,2,3].map(i=><option value={i}>{i*7} st</option>)}</select></label></div>
+<label>Alignment<select id="align"><option>Centered</option><option>Left</option></select></label>
+<label><input type="checkbox" id="border" checked/> Stitch a border</label>
+</>}
+<label>{crochet?'Stitches per inch':'Fabric count'}<input type="number" id="count" min="1" max="60" value={crochet?4:14}/></label>
+{crochet&&<label>Rows per inch<input type="number" id="rows" value="5" min="1" max="60"/></label>}
+<small>Colors by <a href="https://makebead.com/">MakeBead</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></small>
+</div>
+</aside>
+<section class="result">
+<p id="error" role="alert"></p>
+<div class="sheet"><img id="staticChart" src={'/charts/'+(pattern?.slug??'letters')+'.png'} alt={pattern?pattern.name+" counted cross stitch design":"Two-line lettering with a stitched border"} width={(pattern?.w??83)*18} height={(pattern?.h??22)*18}/><canvas hidden id="chart" aria-label="Counted stitch grid"></canvas></div>
+<p id="size">{pattern&&[pattern.w+' × '+pattern.h+' cells',pattern.cells.filter(Boolean).length+' stitches',(pattern.w/14*2.54).toFixed(1)+' × '+(pattern.h/14*2.54).toFixed(1)+' cm on 14-count Aida'].join(' · ')}</p>
+<div class="row commands">
+<button class="primary" id="printGrid">Print chart</button>
+<button id="edit">Edit grid</button><button id="download">PNG</button>
+</div>
+<div id="editing" hidden>
+<p>Click cells to paint with the selected shade. Choose Erase to clear a cell. Changing the text or layout rebuilds the grid.</p>
+<div class="row commands"><button id="erase">Erase</button><button id="undoGrid">Undo</button><button id="resetGrid">Reset grid</button></div>
+</div>
+<h2>Color key</h2><div id="key">{pattern?.colors.map(code=><p>DMC {code} · {floss.colors.find(c=>c.code===code)?.name} · {pattern.cells.filter(c=>c===code).length} stitches</p>)}</div>
+{crochet&&<details><summary>Row instructions</summary><div id="runs"></div></details>}
+</section>
+</div>
+<div id="paper"></div>
+<script>import './chart.js'</script>

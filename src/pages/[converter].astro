@@ -1,0 +1,25 @@
+---
+import Layout from '../ResourceLayout.astro'
+import Editor from '../Editor.astro'
+import {crafts} from '../crafts'
+import {tools,guides} from '../resources'
+import {Upload,Bookmark} from '@lucide/astro'
+export function getStaticPaths(){return crafts.map(item=>({params:{converter:item.path.slice(1,-1)},props:{item}}))}
+const {item}=Astro.props
+const {name,description,tip,guide,tool,id,sample}=item
+---
+<Layout title={'Free Photo to '+name+' Pattern Maker'} description={description} image={'/preview/'+sample+'.webp'}>
+<section class="converter">
+<div><h1>Photo to {name.toLowerCase()}</h1>
+<p>{description}</p>
+<div class="row commands"><button id="upload" class="primary" data-default={id}><Upload size={18}/> Upload photo</button>
+<button data-img={sample}>Try example</button><button id="saved"><Bookmark size={16}/> My patterns</button></div>
+<small>Drop a JPG, PNG or WebP here. Your photo stays on this device.</small>
+<h2>Plan your {name.toLowerCase()} project</h2><p>{tip}</p></div>
+<img src={'/preview/'+sample+'.webp'} alt={name+' example for the converter'} width="356" height="343"/>
+</section>
+<h2>From photo to printable chart</h2>
+<p>Crop around the subject and choose a grid width. Hover over a shade to find its cells. Select a color to paint corrections, then download a PNG or use Print / PDF for a paginated symbol chart and color key.</p>
+<div class="related"><a href={'/guides/'+guide+'/'}>{guides.find(g=>g[0]===guide)?.[1]} →</a><a href={'/tools/'+tool+'/'}>{tools.find(t=>t[0]===tool)?.[1]} →</a><a href="/#crafts">All photo converters →</a></div>
+<Editor slot="editor"/>
+</Layout>

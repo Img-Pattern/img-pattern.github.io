@@ -1,0 +1,31 @@
+---
+import Layout from '../ResourceLayout.astro'
+import {metadata} from '../metadata'
+const [title,description]=metadata['/privacy/']
+---
+<Layout title={title} description={description}>
+  <article class="lesson">
+    <h1>Privacy Policy</h1>
+    <p>Img Pattern for Android · Updated <time datetime="2026-12-28">December 28, 2026</time></p>
+
+    <h2>Your photos stay on your device</h2>
+    <p>Img Pattern processes photos and lettering on your Android device. You can use the app offline without an account. The app does not collect, sell or share personal data with the developer or third parties. It has no advertising, analytics or tracking services.</p>
+
+    <h2>What the app can access</h2>
+    <p>You choose a photo using the Android photo picker. The app reads that image to create a pattern. It does not request access to your entire photo library, change the original photo or upload it to a server.</p>
+
+    <h2>What Save keeps</h2>
+    <p>When you tap <strong>Save</strong>, the app stores a copy of the pattern in its private storage on your device. This includes the title, grid, colors and craft settings. The saved project does not include the original photo. The grid may still show a recognizable image, and a lettering project can contain your text in its title and design.</p>
+
+    <h2>PNG and PDF exports</h2>
+    <p>When you export a pattern, you choose where to save the file in the Android system dialog. If you choose a cloud storage provider, that provider handles the exported file under its own privacy policy. Anyone you share the file with can see the design and any personal details it contains.</p>
+
+    <h2>How to delete your data</h2>
+    <p>Saved projects remain on your device until you remove them. To delete one, open <strong>Saved</strong>, tap the trash icon beside the project and confirm <strong>Delete</strong>. To remove all local projects, clear the app’s storage in Android settings or uninstall Img Pattern.</p>
+    <p>Deleting a project or uninstalling the app leaves your original photos and exported files in place. Delete those separately in your gallery, file manager or cloud storage account.</p>
+
+    <h2>Contact and updates</h2>
+    <p>For privacy questions, email the Img Pattern developer at <a href="mailto:anliberant@gmail.com">anliberant@gmail.com</a>. You do not need to send your photos or patterns to ask a question.</p>
+    <p>If the app’s data practices change, we will update this policy and the date above.</p>
+  </article>
+</Layout>
